@@ -26,7 +26,9 @@ java -cp out LabTests
 - **Why is the link between Playlist and Song an aggregation?**
   A Song has its own lifecycle (plays, likes, artist) and can exist independently or inside multiple playlists at the same time. Removing a song from Morning or deleting a playlist does not destroy the Song object itself.
 - **One bug I met and how I fixed it:**
-  While wiring up array removal and copy checks, I made sure remove(index) shifts trailing elements left, decrements count, and sets the freed last slot to null so no stale reference or gap remains, and verified in LabTests that mutating getSongs() does not affect the playlist.
+  The screenshots did not show in my README. I had written only the path, `(docs/screenshots/main_output.png)`, so GitHub displayed it as plain text. I changed it to `![Main output](docs/screenshots/main_output.png)` and the images appeared.
+
+  I also tested one bug in the Java code on purpose. I removed the `(double)` cast in `likeRate()` and ran `LabTests`. The test "likeRate is a double" failed, because integer division gave 0 instead of 0.5. I put the cast back and the test passed.
 
 ## 4. AI Use
 None 
